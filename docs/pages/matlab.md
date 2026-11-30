@@ -58,7 +58,7 @@ MATLAB y Simulink se ejecutan en el equipo del alumno y se comunican por ROS2 co
 
 
 
- **2. Probar a enviar comandos:**
+## 2. Probar a enviar comandos:
 
 Rostopic Pub velocidad para probar que se sensores y velocidades
 
@@ -84,6 +84,8 @@ send(pub, msg);
 ```
 
 ## 3. Explorar sensores y velocidades
+
+**Este archivo sensores.m en algunos casos no está funcionando correctamente, está pendiende de actulización**
 
 1. Mantener **`make run` activo** y detener cualquier otro programa que publique en `/r0/cmd_vel`. Desde MATLAB, ejecutar:
 
