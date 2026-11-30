@@ -77,6 +77,7 @@ msg.angular.y = 0.0;
 msg.angular.z = 0.0;
 % 4. Envía el mensaje
 send(pub, msg);
+```
 
 ## 3. Explorar sensores y velocidades
 
