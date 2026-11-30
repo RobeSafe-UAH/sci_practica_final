@@ -86,6 +86,7 @@ send(pub, msg);
 ## 3. Explorar sensores y velocidades
 
 **Este archivo sensores.m en algunos casos no está funcionando correctamente, está pendiende de actulización**
+**Si no funciona la parte de mover el robot en manual, pasar al siguiente apartado de "Diseñar el controlador"**
 
 1. Mantener **`make run` activo** y detener cualquier otro programa que publique en `/r0/cmd_vel`. Desde MATLAB, ejecutar:
 
