@@ -60,7 +60,7 @@ MATLAB y Simulink se ejecutan en el equipo del alumno y se comunican por ROS2 co
 
 ## 2. Probar a enviar comandos:
 
-Rostopic Pub velocidad para probar que se sensores y velocidades
+Con el archivo ros2_pub_cmd_vel.m probar a enviar una velocidad al topic /r0/cmd_vel con (Rostopic Pub)
 
 ```matlab
 % 1. Crear el nodo de ROS 2
