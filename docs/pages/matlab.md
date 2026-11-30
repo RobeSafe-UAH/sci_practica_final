@@ -83,9 +83,6 @@ msg.angular.z = 0.0;
 send(pub, msg);
 ```
 
-
-
-
 ## 3. Explorar sensores y velocidades
 
 1. Mantener **`make run` activo** y detener cualquier otro programa que publique en `/r0/cmd_vel`. Desde MATLAB, ejecutar:
