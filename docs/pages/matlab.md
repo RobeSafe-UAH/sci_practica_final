@@ -58,7 +58,7 @@ MATLAB y Simulink se ejecutan en el equipo del alumno y se comunican por ROS2 co
 
 
 
-## 2. Probar a enviar comandos:
+ **2. Probar a enviar comandos:**
 
 Rostopic Pub velocidad para probar que se sensores y velocidades
 
