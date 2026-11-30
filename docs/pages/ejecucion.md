@@ -27,7 +27,7 @@ hide:
      - Al terminar, pulsar **Ctrl+C** en la terminal donde se ejecutó `make run`: se detiene y elimina el contenedor.
      - Para reiniciar la práctica desde la salida, ejecutar de nuevo `make run`.
 
-Continuar con la [exploración de sensores en MATLAB](matlab.md#2-explorar-sensores-y-velocidades).
+Continuar con la [exploración de sensores en MATLAB].
 
 ## Abrir una terminal del contenedor
 
