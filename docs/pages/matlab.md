@@ -62,8 +62,7 @@ MATLAB y Simulink se ejecutan en el equipo del alumno y se comunican por ROS2 co
 
 Rostopic Pub velocidad para probar que se sensores y velocidades
 
-  ```
-setenv('ROS_DOMAIN_ID', '86');
+```setenv('ROS_DOMAIN_ID', '86');
 setenv('RMW_IMPLEMENTATION', 'rmw_fastrtps_cpp');
 
 % 2. Crea un nodo y un publicador en /cmd_vel
@@ -82,7 +81,7 @@ msg.angular.z = 0.0;
 
 % 4. Envía el mensaje
 send(pub, msg);
-  ```
+```
 
 
 
