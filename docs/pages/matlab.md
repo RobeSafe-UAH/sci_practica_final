@@ -56,7 +56,38 @@ MATLAB y Simulink se ejecutan en el equipo del alumno y se comunican por ROS2 co
 
     Deben aparecer `/r0/odom`, `/r0/scan`, `/r0/sonar0` … `/r0/sonar7` y `/r0/collision`. El dominio debe coincidir en **Docker, `controller.m` y la configuración de red de Simulink**.
 
-## 2. Explorar sensores y velocidades
+
+
+## 2. Probar a enviar comandos:
+
+Rostopic Pub velocidad para probar que se sensores y velocidades
+
+  ```
+setenv('ROS_DOMAIN_ID', '86');
+setenv('RMW_IMPLEMENTATION', 'rmw_fastrtps_cpp');
+
+% 2. Crea un nodo y un publicador en /cmd_vel
+node = ros2node('/matlab_cmd_vel_pub');
+[pub, msg] = ros2publisher(node, '/cmd_vel', 'geometry_msgs/msg/Twist');
+
+ros2publisher = 1
+
+% 3. Rellena velocidades (ejemplo: avanzar en X a 0.2 m/s, girar en Z a 0.0 rad/s)
+msg.linear.x = 0.2;
+msg.linear.y = 0.0;
+msg.linear.z = 0.0;
+msg.angular.x = 0.0;
+msg.angular.y = 0.0;
+msg.angular.z = 0.0;
+
+% 4. Envía el mensaje
+send(pub, msg);
+  ```
+
+
+
+
+## 3. Explorar sensores y velocidades
 
 1. Mantener **`make run` activo** y detener cualquier otro programa que publique en `/r0/cmd_vel`. Desde MATLAB, ejecutar:
 
@@ -87,7 +118,7 @@ MATLAB y Simulink se ejecutan en el equipo del alumno y se comunican por ROS2 co
 4. Pausar con **Activar / Pausar** o **espacio**. En manual, cambiar a otra ventana también pausa el movimiento; volver a la figura y reactivarlo para continuar. **Esc** o cerrar la ventana finaliza la exploración y envía una orden de parada. Si se interrumpe con **Ctrl+C**, el puente detiene el vehículo como máximo un segundo después de la última publicación.
 5. Ante una colisión, reiniciar el simulador con **Ctrl+C** y **`make run`** antes de repetir. La pérdida de datos de sensores también detiene el movimiento.
 
-## 3. Diseñar el controlador
+## 4. Diseñar el controlador
 
 1. Con el escenario sin tráfico, abrir **Fuzzy Logic Designer** y crear un sistema **Mamdani**:
 
@@ -110,7 +141,7 @@ MATLAB y Simulink se ejecutan en el equipo del alumno y se comunican por ROS2 co
     writeFIS(fis, 'fuzzy_controller.fis');
     ```
 
-## 4. Ejecutar y evaluar
+## 5. Ejecutar y evaluar
 
 1. Lanzar el simulador desde la salida con **`make run`**.
 2. Con `matlab/` como carpeta actual, ejecutar:
@@ -141,7 +172,7 @@ MATLAB y Simulink se ejecutan en el equipo del alumno y se comunican por ROS2 co
 6. Cada prueba sobrescribe `data.mat`. Copiar el registro y el controlador a otra carpeta para conservar un resultado. La evaluación utiliza el circuito de **40 × 26 m**, radio **8 m** y anchura **1,5 m** de la práctica.
 7. Tras ajustar el controlador sin tráfico, cambiar **`count: 2` dentro de `traffic:`** en `docker/config/scenario.yaml`. Reiniciar el simulador con **Ctrl+C** y **`make run`**, y repetir los ensayos y la evaluación con los dos vehículos.
 
-## 5. Registrar datos y utilizar la red neuronal
+## 6. Registrar datos y utilizar la red neuronal
 
 1. Crear un script propio de adquisición y entrenamiento. Registrar las **90 distancias de `/r0/scan`** y las consignas **`V` y `W` antes de la conversión a `Twist`**, con sus marcas de tiempo e identificador de vuelta. `data.mat` contiene la evaluación, pero no los barridos LiDAR.
 2. Preparar las matrices **`inputs` de 90 × N** y **`outputs` de 2 × N**, en km/h y grados. Diseñar y entrenar una red neuronal usando esos datos.
