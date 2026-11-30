@@ -63,20 +63,22 @@ MATLAB y Simulink se ejecutan en el equipo del alumno y se comunican por ROS2 co
 Rostopic Pub velocidad para probar que se sensores y velocidades
 
 ```matlab
-setenv('ROS_DOMAIN_ID', '22');
-setenv('RMW_IMPLEMENTATION', 'rmw_fastrtps_cpp');
-% 2. Crea un nodo y un publicador en /cmd_vel
-node = ros2node('/matlab_cmd_vel_pub');
-[pub, msg] = ros2publisher(node, '/cmd_vel', 'geometry_msgs/msg/Twist');
-% 3. Rellena velocidades (ejemplo: avanzar en X a 0.2 m/s, girar en Z a 0.0 rad/s)
-msg.linear.x = 0.2;
-msg.linear.y = 0.0;
-msg.linear.z = 0.0;
-msg.angular.x = 0.0;
-msg.angular.y = 0.0;
-msg.angular.z = 0.0;
-% 4. Envía el mensaje
+% 1. Crear el nodo de ROS 2
+nodo = ros2node('/matlab_teleop');
+
+% 2. Crear el publicador para el tópico /r0/cmd_vel
+pub = ros2publisher(nodo, '/r0/cmd_vel', 'geometry_msgs/Twist');
+
+% 3. Crear la estructura del mensaje Twist
+msg = ros2message(pub);
+
+% 4. Asignar velocidades (ejemplo: avanzar a 0.5 m/s y girar a 0.2 rad/s)
+msg.linear.x = 0.5;   % Velocidad lineal hacia adelante (m/s)
+msg.angular.z = 0.2;  % Velocidad angular de giro (rad/s)
+
+% 5. Publicar el mensaje
 send(pub, msg);
+
 ```
 
 ## 3. Explorar sensores y velocidades
