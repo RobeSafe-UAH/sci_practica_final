@@ -8,7 +8,7 @@ hide:
 
 ###  Mac (Apple Silicon)
 
-Compose v5.5 con buildx 0.37, que construyen las imágenes mediante buildx bake.
+Compose v5.5 con buildx 0.37, construyen las imágenes mediante buildx bake.
 En docker/compose.yaml el contexto de build es context: .., es decir, una carpeta por encima del propio compose.yaml.
 Por seguridad, bake no deja leer carpetas fuera de la del fichero compose sin permiso explícito. Por eso pide --allow=fs.read=... y se para.
 Hay que lanzar el build quitando esa comprobación solo para este comando:
