@@ -4,7 +4,7 @@ hide:
 ---
 # MATLAB
 
-MATLAB y Simulink se ejecutan en el equipo del alumno y se comunican por ROS2 con el simulador de Docker. Completar [Instalación](index.md) y [Ejecución](ejecucion.md) antes de empezar.
+MATLAB y Simulink se ejecutan en el equipo del alumno y se comunican por ROS2 con el simulador de Docker. Completar [Instalación](index.md) y mantener el simulador en marcha como se indica en [Ejecución](ejecucion.md#construir-y-lanzar).
 
 ## 1. Preparar MATLAB y ROS2
 
@@ -26,7 +26,7 @@ MATLAB y Simulink se ejecutan en el equipo del alumno y se comunican por ROS2 co
 
     Para utilizar la alternativa de R2023b, cambiar la variable `modelo` de `controller.m` a `'ackerman_ROS2_controller2023.slx'`.
 
-3. Obtener el dominio de [grupo y puesto de laboratorio](index.md#obtener-y-construir-el-proyecto) y editar `ROS_DOMAIN_ID` en **`docker/.env`**. Si se cambia con el simulador en marcha, detener `make run` con **Ctrl+C** y volver a ejecutarlo.
+3. Utilizar el dominio elegido en [Instalación](index.md#obtener-y-construir-el-proyecto). Para modificarlo en el simulador, seguir [Cambiar el dominio ROS2](ejecucion.md#cambiar-el-dominio-ros2).
 4. Editar **`dominioROS2` en `controller.m`** con el mismo número. Por ejemplo:
 
     ```matlab
@@ -47,39 +47,9 @@ MATLAB y Simulink se ejecutan en el equipo del alumno y se comunican por ROS2 co
 
     Este identificador debe coincidir con el configurado anteriormente en Docker y MATLAB.
 
-7. Con el simulador en marcha, comprobar los topics desde MATLAB. Sustituir `22` por el dominio elegido:
+## 2. Probar a enviar comandos
 
-    ```matlab
-    setenv('ROS_DOMAIN_ID', '22');
-    ros2 topic list
-    ```
-
-    Deben aparecer `/r0/odom`, `/r0/scan`, `/r0/sonar0` … `/r0/sonar7` y `/r0/collision`. El dominio debe coincidir en **Docker, `controller.m` y la configuración de red de Simulink**.
-
-
-
-## 2. Probar a enviar comandos:
-
-Con el archivo ros2_pub_cmd_vel.m probar a enviar una velocidad al topic /r0/cmd_vel con (Rostopic Pub)
-
-```matlab
-% 1. Crear el nodo de ROS 2
-nodo = ros2node('/matlab_teleop');
-
-% 2. Crear el publicador para el tópico /r0/cmd_vel
-pub = ros2publisher(nodo, '/r0/cmd_vel', 'geometry_msgs/Twist');
-
-% 3. Crear la estructura del mensaje Twist
-msg = ros2message(pub);
-
-% 4. Asignar velocidades (ejemplo: avanzar a 0.5 m/s y girar a 0.2 rad/s)
-msg.linear.x = 0.5;   % Velocidad lineal hacia adelante (m/s)
-msg.angular.z = 0.2;  % Velocidad angular de giro (rad/s)
-
-% 5. Publicar el mensaje
-send(pub, msg);
-
-```
+1. Realizar la [prueba de publicación desde MATLAB](ejecucion.md#comprobar-la-comunicacion-con-ros2) descrita en Ejecución.
 
 ## 3. Explorar sensores y velocidades
 
@@ -132,7 +102,7 @@ send(pub, msg);
 
 ## 5. Ejecutar y evaluar
 
-1. Lanzar el simulador desde la salida con **`make run`**.
+1. [Reiniciar el simulador desde la salida](ejecucion.md#construir-y-lanzar) antes de cada ensayo.
 2. Con `matlab/` como carpeta actual, ejecutar:
 
     ```matlab

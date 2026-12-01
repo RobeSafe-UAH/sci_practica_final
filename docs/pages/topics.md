@@ -6,23 +6,7 @@ hide:
 
 ## Conexión
 
-1. Desde la carpeta `sci_practica_final`, abrir **`docker/.env`** y editar **`ROS_DOMAIN_ID`** con el dominio de [grupo y puesto](index.md#obtener-y-construir-el-proyecto). El controlador debe utilizar ese mismo dominio.
-2. Si se cambia el dominio con el simulador en marcha, detener `make run` con **Ctrl+C**, salir de las terminales del contenedor y ejecutar de nuevo `make run`. El cambio se aplica al crear el nuevo contenedor.
-3. Con la simulación en marcha, abrir otra terminal en la carpeta del proyecto y entrar en el contenedor. En Windows, utilizar otra terminal de **Ubuntu de WSL2**:
-
-    ```bash
-    make attach
-    ```
-
-4. Comprobar el dominio desde esa terminal:
-
-    ```bash
-    echo "$ROS_DOMAIN_ID"
-    ```
-
-    Debe coincidir con el valor de `docker/.env` y con el del controlador. `make attach` abre una terminal con el dominio del contenedor en ejecución. Cambiarlo solo con `export` en esa terminal no cambia el dominio del simulador.
-
-Todos los comandos `ros2` de esta página se ejecutan **dentro de la terminal abierta con `make attach`**. Escribir `exit` para salir de ella; la simulación continúa en la terminal de `make run`.
+Ejecutar los comandos de esta página en la [terminal del contenedor](ejecucion.md#abrir-una-terminal-del-contenedor). La configuración del dominio y la integración con MATLAB se explican en [Ejecución](ejecucion.md#cambiar-el-dominio-ros2).
 
 ## Comprobar los topics
 
@@ -82,7 +66,7 @@ Para programar un controlador completo, consultar la pestaña [MATLAB](matlab.md
 ros2 topic echo /r0/collision --field data --once --qos-reliability reliable
 ```
 
-Para reiniciar el estado de colisión y volver a la salida, detener `make run` con **Ctrl+C** y ejecutarlo de nuevo.
+Para restablecer el estado de colisión y volver a la salida, [reiniciar el simulador](ejecucion.md#construir-y-lanzar).
 
 ## Sensores
 
@@ -110,7 +94,7 @@ ros2 topic echo /r0/odom --field pose.pose.position --once --qos-reliability rel
 
 `--field` selecciona la parte del mensaje que se quiere ver y `--once` termina tras recibir una medida. Quitar `--once` para observar la evolución y pulsar **Ctrl+C** para dejar de leer. Para consultar la velocidad de avance, sustituir `pose.pose.position` por `twist.twist.linear.x`. Estos comandos de lectura no envían órdenes al coche.
 
-La frecuencia nominal predeterminada es **20 Hz**; la frecuencia efectiva depende de la temporización del simulador y de la carga del equipo. Para cambiar la frecuencia común de la física, los sensores y las publicaciones ROS2, editar `simulation.rate_hz` en `docker/config/scenario.yaml`. Reiniciar la simulación con **Ctrl+C** y `make run` para aplicar el cambio.
+La frecuencia nominal predeterminada es **20 Hz**; la frecuencia efectiva depende de la temporización del simulador y de la carga del equipo. Para cambiar la frecuencia común de la física, los sensores y las publicaciones ROS2, editar `simulation.rate_hz` en `docker/config/scenario.yaml`. [Reiniciar la simulación](ejecucion.md#construir-y-lanzar) para aplicar el cambio.
 
 ## Sonares
 

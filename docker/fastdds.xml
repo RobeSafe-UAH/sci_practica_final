@@ -13,6 +13,18 @@
         <transport_id>sci_udp_v4</transport_id>
       </userTransports>
       <useBuiltinTransports>false</useBuiltinTransports>
+      <!-- Opcional: sustituir IP_DEL_EQUIPO_MATLAB y descomentar el bloque builtin. -->
+      <!--
+      <builtin>
+        <initialPeersList>
+          <locator>
+            <udpv4>
+              <address>IP_DEL_EQUIPO_MATLAB</address>
+            </udpv4>
+          </locator>
+        </initialPeersList>
+      </builtin>
+      -->
     </rtps>
   </participant>
 </profiles>

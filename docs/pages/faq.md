@@ -37,6 +37,37 @@ Definir la IP del Mac en a red del OrbStank en docker/.env
 
 
 
+## Alternativas si persiste el problema
+
+1. **Peers estáticos.** Como alternativa, dejar comentados los bloques `<builtin>` de los XML e introducir en `docker/.env` la IP alcanzable del equipo MATLAB:
+
+    ```ini
+    ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET
+    ROS_STATIC_PEERS=IP_DEL_EQUIPO_MATLAB
+    ```
+
+    Para el caso de macOS con OrbStack, consultar el [apartado de conexión](#problemas-de-conexion).
+
+    Reiniciar MATLAB y el simulador. Antes de crear nodos en MATLAB, indicar la IP del simulador:
+
+    ```matlab
+    setenv('ROS_STATIC_PEERS', 'IP_DEL_SIMULADOR');
+    ```
+
+2. **Windows 11 y WSL en modo `mirrored`.** Si WSL no puede acceder a la IP del propio Windows, revisar `%UserProfile%\.wslconfig` y añadir estas opciones conservando las demás existentes, sin duplicar secciones:
+
+    ```ini
+    [wsl2]
+    networkingMode=mirrored
+
+    [experimental]
+    hostAddressLoopback=true
+    ```
+
+    `mirrored` requiere Windows 11 22H2 o posterior. `hostAddressLoopback` es experimental y permite usar las direcciones IPv4 del host desde WSL en ese modo. El archivo afecta a todas las distribuciones WSL2. Consultar la [configuración de Microsoft](https://learn.microsoft.com/en-us/windows/wsl/wsl-config#experimental-settings).
+
+    Después de cambiar `.wslconfig`, guardar el trabajo, cerrar Docker y ejecutar **`wsl --shutdown`** en PowerShell. Este comando detiene todas las distribuciones WSL. Volver a abrir WSL y Docker, lanzar **`make run`** y repetir las pruebas.
+
 ## Comprobar los topics
 
 

@@ -19,15 +19,13 @@ hide:
     make run
     ```
 
-4. Con el contenedor en ejecución, abrir [el simulador MVSim en el navegador](http://localhost:6080/vnc.html?autoconnect=true&resize=scale) (http://localhost:6080/vnc.html?autoconnect=true&resize=scale).
+4. Con el contenedor en ejecución, abrir [el simulador MVSim en el navegador](http://localhost:6080/vnc.html?autoconnect=true&resize=scale).
      - Pulsar **Connect** si aparece la bienvenida.
      - La ventana de MVSim se muestra dentro del navegador.
      
 5. Mantener la terminal abierta durante la práctica.
      - Al terminar, pulsar **Ctrl+C** en la terminal donde se ejecutó `make run`: se detiene y elimina el contenedor.
      - Para reiniciar la práctica desde la salida, ejecutar de nuevo `make run`.
-
-Continuar con la [exploración de sensores en MATLAB].
 
 ## Abrir una terminal del contenedor
 
@@ -44,12 +42,7 @@ Continuar con la [exploración de sensores en MATLAB].
     echo "$ROS_DOMAIN_ID"
     ```
 
-    Debe coincidir con el valor guardado en **`docker/.env`** y con el que
-    muestra la terminal de `make run`.
-    - En esta terminal es donde se deben ejecutar los comandos de la
-    [guía ROS2](topics.md).
-    - El controlador de [MATLAB](matlab.md) se ejecuta
-    en el equipo con ese mismo dominio.
+    Debe coincidir con el valor de **`docker/.env`** y el mostrado en `make run`. En esta terminal se ejecutan los comandos de la [guía ROS2](topics.md).
 
 4. Salir de esta terminal sin detener el simulador:
 
@@ -60,8 +53,7 @@ Continuar con la [exploración de sensores en MATLAB].
 ## Cambiar el dominio ROS2
 
 1. Editar **`docker/.env`**, dentro de `sci_practica_final`, y guardar
-   `ROS_DOMAIN_ID` con el valor de [grupo y puesto](index.md#obtener-y-construir-el-proyecto). La ruta completa es
-   **`sci_practica_final/docker/.env`**.
+   `ROS_DOMAIN_ID` con el valor de [grupo y puesto](index.md#obtener-y-construir-el-proyecto).
 2. Si la simulación está abierta, pulsar **Ctrl+C** en su terminal de
    `make run` para detener y retirar el contenedor anterior.
 3. Desde el equipo, volver a lanzarla:
@@ -78,6 +70,64 @@ Continuar con la [exploración de sensores en MATLAB].
    `echo "$ROS_DOMAIN_ID"`. Una terminal de un contenedor anterior debe cerrarse
    y abrirse otra vez tras el cambio.
 5. Configurar ese mismo dominio en [MATLAB y Simulink](matlab.md#1-preparar-matlab-y-ros2).
+
+## Comprobar la comunicación con ROS2
+
+1. Mantener **`make run` activo** y [preparar MATLAB y Simulink](matlab.md#1-preparar-matlab-y-ros2) con el dominio elegido en la instalación.
+2. Con `matlab/` como carpeta actual, probar el envío de órdenes. Sustituir `22` por el dominio elegido y detener cualquier otro controlador:
+
+    ```matlab
+    setenv('ROS_DOMAIN_ID', '22');
+    ros2_pub_cmd_vel
+    ```
+
+3. Comprobar después la recepción con la [exploración de sensores](matlab.md#3-explorar-sensores-y-velocidades), sin otros publicadores de órdenes activos.
+
+Si ambas pruebas funcionan, continuar con la práctica. En caso contrario, realizar las siguientes comprobaciones.
+
+## Comprobar la red
+
+1. En el laboratorio, conectarse a **Amigobot**; fuera del laboratorio, utilizar una **red local doméstica**. Evitar eduroam para esta práctica.
+
+2. Obtener la **IP del equipo MATLAB**:
+
+    | Sistema | Cómo obtenerla |
+    |---|---|
+    | **Windows** | Ejecutar `ipconfig` en PowerShell y anotar la dirección **IPv4** del adaptador Wi-Fi o Ethernet activo. |
+    | **macOS con OrbStack** | Ejecutar `make attach` y, dentro del contenedor, `getent ahostsv4 host.docker.internal`. Anotar la primera dirección IPv4 mostrada. |
+
+3. Obtener la **IP del simulador** desde la terminal del contenedor:
+
+    ```bash
+    hostname -I
+    ```
+
+    Si aparecen varias direcciones, elegir la IPv4 de la misma red que la IP del equipo MATLAB.
+
+## Configurar las IP mediante XML
+
+1. Aplicar esta opción **solo si la comunicación automática no funciona**. Editar los archivos incluidos en el repositorio:
+
+    | Archivo | IP que debe introducirse |
+    |---|---|
+    | `matlab/config/DEFAULT_FASTRTPS_PROFILES.xml` | IP del simulador alcanzable desde MATLAB. |
+    | `docker/fastdds.xml` | IP del equipo MATLAB alcanzable desde el simulador. |
+
+    Sustituir `IP_DEL_SIMULADOR` o `IP_DEL_EQUIPO_MATLAB` y retirar los delimitadores `<!--` y `-->` que rodean el bloque `<builtin>` correspondiente. Utilizar las direcciones de la interfaz accesible desde el otro extremo, **no `127.0.0.1`**. Revisarlas si se cambia de red.
+
+2. Reiniciar MATLAB. Con `matlab/` como carpeta actual, activar el perfil **antes de crear nodos o ejecutar Simulink**:
+
+    ```matlab
+    perfil = fullfile(pwd, 'config', 'DEFAULT_FASTRTPS_PROFILES.xml');
+    setenv('FASTRTPS_DEFAULT_PROFILES_FILE', perfil);
+    setenv('FASTDDS_DEFAULT_PROFILES_FILE', perfil);
+    ```
+
+    Estas líneas pueden guardarse en un script y ejecutarse al iniciar cada sesión que necesite el perfil. El archivo permanece en `config/` para que no se cargue automáticamente. Consultar [carga de perfiles XML](https://fast-dds.docs.eprosima.com/en/v2.14.6/fastdds/xml_configuration/xml_configuration.html).
+
+3. Detener el simulador con **Ctrl+C** y ejecutar **`make run`**. Compose monta `docker/fastdds.xml`.
+
+Si el problema persiste, consultar las [alternativas de conexión de la FAQ](faq.md#alternativas-si-persiste-el-problema).
 
 ## Gestionar los contenedores
 

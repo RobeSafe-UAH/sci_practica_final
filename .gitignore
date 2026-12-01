@@ -23,4 +23,7 @@ Thumbs.db
 !/matlab/sensores.m
 !/matlab/evaluate_controller.m
 !/matlab/ros2_pub_cmd_vel.m
+!/matlab/config/
+/matlab/config/*
+!/matlab/config/DEFAULT_FASTRTPS_PROFILES.xml
 /matlab/soluciones/

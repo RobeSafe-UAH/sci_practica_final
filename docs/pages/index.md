@@ -208,13 +208,6 @@ hide:
     `make run` lee este archivo. Usar el mismo valor de ROS_DOMAIN_ID en MATLAB y en la
     configuración ROS 2 del modelo Simulink.
    
-    Si se modifica con la simulación en marcha, detenerla con **Ctrl+C** y
-    volver a ejecutar `make run` para crear el contenedor con el nuevo dominio.
-   
-4. Construir la imagen:
+    Los cambios posteriores se explican en [Cambiar el dominio ROS2](ejecucion.md#cambiar-el-dominio-ros2).
 
-    ```bash
-    make build
-    ```
-
-5. Continuar en [Ejecución](ejecucion.md).
+3. Continuar en [Ejecución](ejecucion.md#construir-y-lanzar) para construir la imagen y lanzar el simulador.
