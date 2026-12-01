@@ -22,4 +22,5 @@ Thumbs.db
 !/matlab/controller.m
 !/matlab/sensores.m
 !/matlab/evaluate_controller.m
+!/matlab/ros2_pub_cmd_vel.m
 /matlab/soluciones/

@@ -20,7 +20,7 @@ MATLAB y Simulink se ejecutan en el equipo del alumno y se comunican por ROS2 co
     |---|---|
     | `ackerman_ROS2_controller.slx` | Modelo principal, para R2025a o posterior. |
     | `ackerman_ROS2_controller2023.slx` | Alternativa para R2023b y R2024, con la misma conversión de dirección, límites y detección de meta que el modelo principal. |
-    | `sensores.m` | Conducción manual o autónoma y visualización de sensores y velocidades. |
+    | `sensores.m` | Recorrido autónomo y visualización de sensores y consignas. |
     | `controller.m` | Lanzamiento del controlador de Simulink y evaluación. |
     | `evaluate_controller.m` | Evaluación del registro de una prueba. |
 
@@ -83,9 +83,6 @@ send(pub, msg);
 
 ## 3. Explorar sensores y velocidades
 
-**Este archivo sensores.m en algunos casos no está funcionando correctamente, está pendiende de actulización**
-**Si no funciona la parte de mover el robot en manual, pasar al siguiente apartado de "Diseñar el controlador"**
-
 1. Mantener **`make run` activo** y detener cualquier otro programa que publique en `/r0/cmd_vel`. Desde MATLAB, ejecutar:
 
     ```matlab
@@ -94,12 +91,7 @@ send(pub, msg);
 
     Esta parte no necesita un FIS ni ejecutar el modelo de Simulink.
 
-2. Elegir el modo en la ventana y pulsar **Activar / Pausar**. Para usar las flechas, seleccionar una zona libre de la figura. Cambiar de modo deja el movimiento en pausa:
-
-    | Modo | Funcionamiento |
-    |---|---|
-    | **Manual** | Mantener **↑** para avanzar y **←/→** para girar. Soltar **↑** o pulsar **↓** frena; **espacio** pausa. Velocidad de **0–50 km/h**, ajustable con el deslizador; inicialmente **4 km/h**. |
-    | **Autónomo** | Sigue el carril derecho a baja velocidad y se detiene después de una vuelta. Lee la geometría de `docker/config/scenario.yaml`. |
+2. El vehículo empieza a circular automáticamente cuando recibe los sensores. Sigue el carril derecho a **3,4 km/h** como máximo y frena ante obstáculos. La velocidad se ajusta con **`velocidad_kmh`** al principio de `sensores.m`; el script lee la geometría y los límites de `docker/config/scenario.yaml`.
 
 3. Observar los cuatro paneles:
 
@@ -112,7 +104,7 @@ send(pub, msg);
 
     La dirección real se estima a partir de la odometría y se muestra a partir de 0,05 m/s; en reposo no se puede estimar.
 
-4. Pausar con **Activar / Pausar** o **espacio**. En manual, cambiar a otra ventana también pausa el movimiento; volver a la figura y reactivarlo para continuar. **Esc** o cerrar la ventana finaliza la exploración y envía una orden de parada. Si se interrumpe con **Ctrl+C**, el puente detiene el vehículo como máximo un segundo después de la última publicación.
+4. Cerrar la figura para detener el vehículo y finalizar la exploración. Al completar una vuelta o detectar una colisión, se detiene automáticamente y deja la figura visible. Si se interrumpe con **Ctrl+C**, el puente detiene el vehículo como máximo un segundo después de la última publicación.
 5. Ante una colisión, reiniciar el simulador con **Ctrl+C** y **`make run`** antes de repetir. La pérdida de datos de sensores también detiene el movimiento.
 
 ## 4. Diseñar el controlador
