@@ -72,9 +72,9 @@ hide:
         exit
         ```
 
-    3. Activar la [red reflejada de WSL2](https://learn.microsoft.com/en-us/windows/wsl/networking#mirrored-mode-networking) :
+    3. Activar la [red reflejada de WSL2](https://learn.microsoft.com/en-us/windows/wsl/networking#mirrored-mode-networking):
      esta función requiere obligatoriamente Windows 11 (versión 22H2 o superior)
- Se puede configurar desde PowerShell
+     Se puede configurar desde PowerShell
  
         ```powershell
         @'
@@ -82,11 +82,10 @@ hide:
         networkingMode=mirrored
         '@ | Set-Content "$env:USERPROFILE\.wslconfig" -Encoding ascii
         ```
-
         !!! warning ""
             Este comando sobrescribe `.wslconfig` si ya existe.
 
-    O a través de la aplicación "WSL settings"  -->  Funciones de Red / Modo de Red     
+        O a través de la aplicación "WSL settings"  -->  Funciones de Red / Modo de Red     
 
     4. Reiniciar WSL para Aplicar los cambios:
 
