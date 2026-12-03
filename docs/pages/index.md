@@ -75,6 +75,7 @@ hide:
     3. Activar la [red reflejada de WSL2](https://learn.microsoft.com/en-us/windows/wsl/networking#mirrored-mode-networking) :
      esta función requiere obligatoriamente Windows 11 (versión 22H2 o superior)
  Se puede configurar desde PowerShell
+ 
         ```powershell
         @'
         [wsl2]
