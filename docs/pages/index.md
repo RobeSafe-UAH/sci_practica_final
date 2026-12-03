@@ -91,14 +91,14 @@ hide:
         wsl --shutdown
         ```
 
-    5. Instalar **Git y Make** en Ubuntu desde PowerShell:
+    5. Instalar **Git y Make** en Ubuntu. Debemos abrir "WSL":
 
         ```powershell
-        wsl -d Ubuntu -- sudo apt update
-        wsl -d Ubuntu -- sudo apt install -y git make
+        sudo apt update
+        sudo apt install -y git make
         ```
 
-    6. Entrar en Ubuntu e instalar **Docker Engine y Docker Compose**:
+    6. Instalar **Docker Engine y Docker Compose** en Ubuntu:
 
         ```powershell
         wsl -d Ubuntu
@@ -136,20 +136,18 @@ hide:
         exit
         ```
 
-    7. Habilitar Docker y el acceso para el usuario desde PowerShell:
+    7. Habilitar Docker y el acceso para el usuario desde WSL:
 
         ```powershell
-        wsl -d Ubuntu -- sudo systemctl enable --now docker
-        wsl -d Ubuntu -- bash -lc 'sudo usermod -aG docker "$USER"'
-        wsl --shutdown
+        sudo systemctl enable --now docker
+        sudo usermod -aG docker "$USER"
         ```
 
-    8. Comprobar Docker y abrir Ubuntu para trabajar:
+    8. Reiniciar Ubuntu y Comprobar Docker:
 
         ```powershell
-        wsl -d Ubuntu -- docker compose version
-        wsl -d Ubuntu -- docker run --rm hello-world
-        wsl -d Ubuntu
+        docker compose version
+        docker run --rm hello-world
         ```
 
     9. Permitir el tráfico de ROS en el [firewall de Windows y WSL](https://learn.microsoft.com/en-us/windows/wsl/networking#wsl-and-firewall) si es necesario para la red utilizada.
