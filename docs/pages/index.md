@@ -60,13 +60,17 @@ hide:
         wsl --update
         ```
 
-    2. **Reiniciar** el equipo. Abrir Ubuntu desde PowerShell (o con el icono "WSL" o "Ubuntu") y configurar el usuario y la contraseña que se soliciten:
+    2. **Reiniciar** el equipo. Abrir WSL "Ubuntu":
+    
+    - Desde PowerShell  y configurar el usuario y la contraseña que se soliciten:
 
         ```powershell
         wsl -d Ubuntu
         ```
+    - O con el icono "WSL" o "Ubuntu")
 
-        Salir de Ubuntu:
+
+        Para sali de Ubuntu:
 
         ```bash
         exit
