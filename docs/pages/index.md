@@ -76,7 +76,7 @@ hide:
         exit
         ```
 
-    3. Configurar la red en modo NAT a través de la aplicación "WSL settings"  -->  Funciones de Red / Modo de Red     
+    3. Configurar la red en modo **NAT** a través de la aplicación "WSL settings"  -->  Funciones de Red / Modo de Red     
 
     4. Reiniciar WSL para Aplicar los cambios:
 
