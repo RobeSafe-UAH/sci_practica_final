@@ -4,7 +4,7 @@ hide:
 ---
 # FAQ
 
-## Problemas al crear el docker:
+## Problema al crear el docker:
 
 ###  Mac (Apple Silicon)
 
@@ -28,14 +28,22 @@ Construir la imagen de nuevo:
 
 ### Mac (Apple Silicon)
 
-
 Definir la IP del Mac en a red del OrbStank en docker/.env
 
 
     ROS_STATIC_PEERS=192.168.139.3 
 
+### Si Matlab no lee los topics (macOS):
 
+Posible Causa 1.- Comprobar que Matlab tiene los permisos activados en "Seguridad y Privacidad" si están desactivado, actívalor y probar.
 
+Posible Causa 2.- Si los tiene activado, probar a desactivarlo (con Matlab cerrado) y activar de nuevo los permisos y probar Matlab
+
+Posible Cuasa 3.- Si aún asi tampoco conecta, abrir Matlab desde terminal
+
+    /Applications/MATLAB_R2025a.app/bin/matlab -desktop &
+
+  Y volver a probar.
 
 ## Alternativas si persiste el problema
 
