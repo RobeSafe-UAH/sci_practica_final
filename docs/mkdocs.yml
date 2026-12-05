@@ -24,7 +24,7 @@ nav:
   - Ejecución: ejecucion.md
   - ROS2: topics.md
   - MATLAB: matlab.md
-  - Multimaquina: multimaquina.md
+  - Multimaquina: multimáquina.md
   - FAQ: faq.md
 extra_css:
   - assets/styles.css
