@@ -8,8 +8,9 @@ hide:
 
 Para poder trabajar con un despliege Multimáquina (Arquitectura Distribuida) debemos configurar la red:
 
-- Red de WSL en modo **mirrored**
-- Configurar las IPs en el docker y en Matlab
+   - Red de WSL en modo **mirrored**
+
+   - Configurar las IPs en el docker y en Matlab
 
 ## Red WSL en Modo Mirrored.
 
