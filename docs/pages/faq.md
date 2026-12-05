@@ -26,7 +26,7 @@ Construir la imagen de nuevo:
 
 ## Problemas de Conexión
 
-### Mac (Apple Silicon)
+### Mac
 
 Definir la IP del Mac en a red del OrbStank en docker/.env
 
@@ -35,11 +35,21 @@ Definir la IP del Mac en a red del OrbStank en docker/.env
 
 ### Si Matlab no lee los topics (macOS):
 
-Posible Causa 1.- Comprobar que Matlab tiene los permisos activados en "Seguridad y Privacidad" si están desactivado, actívalor y probar.
+Comprobar si Matlab puede acceder a la red local:
 
-Posible Causa 2.- Si los tiene activado, probar a desactivarlo (con Matlab cerrado) y activar de nuevo los permisos y probar Matlab
+   ```matlab
+   u = udpport("datagram");
+   write(u, uint8('hola'), "uint8", "192.168.139.2", 17914);
+   ```
 
-Posible Cuasa 3.- Si aún asi tampoco conecta, abrir Matlab desde terminal
+Si da el error 'No route to host' quiere decir que Matlab no puede acceder a la red local. Posibles Causas:
+
+
+   - Posible Causa 1.- Comprobar que Matlab tiene los permisos activados en "Seguridad y Privacidad" si están desactivado, actívarlo y probar.
+
+   - Posible Causa 2.- Si está activado, probar a desactivarlo (con Matlab cerrado) y activar de nuevo los permisos --> probar Matlab
+
+   - Posible Cuasa 3.- Si aún asi tampoco conecta, abrir Matlab desde terminal
 
     /Applications/MATLAB_R2025a.app/bin/matlab -desktop &
 
