@@ -9,6 +9,7 @@ sonares derivados del LiDAR.
 | [Ejecución](https://robesafe-uah.github.io/sci_practica_final/ejecucion/) | Lanzar, abrir el navegador y gestionar el contenedor. |
 | [ROS2](https://robesafe-uah.github.io/sci_practica_final/topics/) | Control, sensores y colisiones. |
 | [MATLAB](https://robesafe-uah.github.io/sci_practica_final/matlab/) | Explorar sensores, preparar el controlador y evaluar los resultados. |
+| [Multimáquina](https://robesafe-uah.github.io/sci_practica_final/multimaquina/) | Desplegar arquitectura distribuida (Multimáquina). |
 | [FAQ](https://robesafe-uah.github.io/sci_practica_final/faq/) | FAQ: problemas comunes y soluciones |
 
 
