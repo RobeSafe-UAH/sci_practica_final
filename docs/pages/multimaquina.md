@@ -33,7 +33,7 @@ Si WSL no puede acceder a la IP del host (Windows) o de otras máquinas, revisar
 `mirrored` requiere Windows 11 22H2 o posterior. `hostAddressLoopback` es experimental y permite usar las direcciones IPv4 del host desde WSL en ese modo. El archivo afecta a todas las distribuciones WSL2. Consultar la [configuración de Microsoft](https://learn.microsoft.com/en-us/windows/wsl/wsl-config#experimental-settings).
     
     
-    Después de cambiar `.wslconfig`, guardar el trabajo, cerrar Docker y ejecutar **`wsl --shutdown`** en PowerShell. Este comando detiene todas las distribuciones WSL. Volver a abrir WSL y Docker, lanzar **`make run`** y repetir las pruebas.
+Después de cambiar `.wslconfig`, guardar el trabajo, cerrar Docker y ejecutar **`wsl --shutdown`** en PowerShell. Este comando detiene todas las distribuciones WSL. Volver a abrir WSL y Docker, lanzar **`make run`** y repetir las pruebas.
 
 
 ## Configurar IPs en Docker y en Matlab
