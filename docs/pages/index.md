@@ -60,9 +60,11 @@ hide:
         wsl --update
         ```
 
-    2. **Reiniciar** el equipo. Abrir WSL "Ubuntu":
+    2. **Reiniciar** el equipo.
     
-    - Desde PowerShell  y configurar el usuario y la contraseña que se soliciten:
+    3. Abrir WSL "Ubuntu" y configurar el usuario y la contraseña que se solicitan:
+    
+    - Desde PowerShell:
 
         ```powershell
         wsl -d Ubuntu
@@ -70,24 +72,24 @@ hide:
     - O con el icono "WSL" o "Ubuntu")
 
 
-        Para sali de Ubuntu:
+        Para salir de "WSL" / "Ubuntu":
 
         ```bash
         exit
         ```
 
-    3. Configurar la red en modo **NAT** a través de la aplicación "WSL settings"  -->  Funciones de Red / Modo de Red     
+    4. Configurar la red en modo **NAT** a través de la aplicación "WSL settings"  -->  Funciones de Red / Modo de Red     
 
-    4. Reiniciar WSL para Aplicar los cambios:
+    5. Reiniciar WSL para Aplicar los cambios.
 
-    5. Instalar **Git y Make** en Ubuntu. Debemos abrir "WSL":
+    6. Instalar **Git y Make** en WSL / Ubuntu:
 
         ```powershell
         sudo apt update
         sudo apt install -y git make
         ```
 
-    6. Instalar **Docker Engine y Docker Compose** en Ubuntu:
+    7. Instalar **Docker Engine y Docker Compose** en Ubuntu:
 
         ```powershell
         wsl -d Ubuntu
@@ -118,28 +120,27 @@ hide:
         sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
         ```
 
-
         Al terminar, salir de Ubuntu:
 
         ```bash
         exit
         ```
 
-    7. Habilitar Docker y el acceso para el usuario desde WSL:
+    8. Habilitar Docker y el acceso para el usuario desde WSL/Ubuntu:
 
         ```powershell
         sudo systemctl enable --now docker
         sudo usermod -aG docker "$USER"
         ```
 
-    8. Reiniciar Ubuntu y Comprobar Docker:
+    9. Reiniciar Ubuntu y Comprobar Docker:
 
         ```powershell
         docker compose version
         docker run --rm hello-world
         ```
 
-    9. Permitir el tráfico de ROS en el [firewall de Windows y WSL](https://learn.microsoft.com/en-us/windows/wsl/networking#wsl-and-firewall) si es necesario para la red utilizada.
+    10. Permitir el tráfico de ROS en el [firewall de Windows y WSL](https://learn.microsoft.com/en-us/windows/wsl/networking#wsl-and-firewall) si es necesario para la red utilizada.
 
 === "macOS Intel"
 
@@ -150,8 +151,11 @@ hide:
         ```
 
     2. Instalar y abrir [OrbStack](https://docs.orbstack.dev/quick-start). Incluye Docker y Compose.
+    
     3. En **Settings → Docker**, mantener activado **Expose ports to LAN**. Mantener la red predeterminada **`bridge`** de Docker.
+    
     4. Este proyecto selecciona el [modo `host` de OrbStack](https://docs.orbstack.dev/docker/host-networking), disponible sin configuración adicional; no cambiarlo a `bridge` en `compose.yaml`.
+    
     5. Como alternativa, instalar [Docker Desktop para Intel](https://docs.docker.com/desktop/setup/install/mac-install/), versión **4.34 o posterior**, y activar **Settings → Resources → Network → Enable host networking → Apply and restart**.
 
 === "macOS Apple Silicon"
