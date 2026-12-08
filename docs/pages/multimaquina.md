@@ -10,7 +10,9 @@ Para poder trabajar con un despliege Multimáquina (Arquitectura Distribuida) de
 
    - Red de WSL en modo **mirrored**
    
-   - Desactivar **Firewall** 
+   - Desactivar **Firewall**
+   
+   - Configurar la red a la que se está conectado como **"Red Privada"**
 
    - Configurar las **IPs** en el docker y en Matlab
 
@@ -42,6 +44,9 @@ Después de cambiar `.wslconfig`, guardar el trabajo, cerrar Docker y ejecutar *
 
 En windows se debe desactivar el firewall en la red local (Redes Privadas).
 
+## Configurar la red como "Red Privada" 
+
+En Windows: Configuración  / Red e Internet / Wifi / Propiedades de "NOMBRE RED" --> Tipo de perfil de red:  Seleccionar "Red privada"  
 
 ## Configurar IPs en Docker y en Matlab
 
