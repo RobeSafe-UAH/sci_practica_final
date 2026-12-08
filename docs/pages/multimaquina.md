@@ -41,6 +41,7 @@ Si WSL no puede acceder a la IP del host (Windows) o de otras máquinas, revisar
 ### Docker
   
   Añadir la IP del host (Windows,  MacOs) en el archivo .env:
+  
   - En el caso de Mac es la Ip dentro de la red de Orbstack
 
    ```ini
