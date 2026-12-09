@@ -7,25 +7,26 @@ hide:
 ## Construir y lanzar
 
 1. Iniciar Docker y abrir una terminal en la carpeta `sci_practica_final`, donde se encuentra el `Makefile`. En Windows, utilizar **Ubuntu de WSL2**; en Linux y macOS, la terminal del sistema.
-2. Construir la imagen la primera vez o tras actualizar el código:
+2. **Construir la imagen** la primera vez o tras actualizar el código:
 
     ```bash
     make build
     ```
 
-3. Lanzar la simulación desde esa misma terminal:
+3. **Lanzar la simulación** desde esa misma terminal:
 
     ```bash
     make run
     ```
 
-4. Con el contenedor en ejecución, abrir [el simulador MVSim en el navegador](http://localhost:6080/vnc.html?autoconnect=true&resize=scale).
+4. Con el contenedor en ejecución, abrir [**el simulador MVSim en el navegador**](http://localhost:6080/vnc.html?autoconnect=true&resize=scale)
      - Pulsar **Connect** si aparece la bienvenida.
      - La ventana de MVSim se muestra dentro del navegador.
      
-5. Mantener la terminal abierta durante la práctica.
-     - Al terminar, pulsar **Ctrl+C** en la terminal donde se ejecutó `make run`: se detiene y elimina el contenedor.
-     - Para reiniciar la práctica desde la salida, ejecutar de nuevo `make run`.
+5. **Mantener la terminal abierta** durante la práctica.
+6. Para **cerrar** el simulador pulsar **Ctrl+C** en la terminal donde se ejecutó `make run`: se detiene y elimina el contenedor.
+7. Para **reiniciar** la práctica desde la salida, ejecutar de nuevo `make run`.
+
 
 ## Abrir una terminal del contenedor
 

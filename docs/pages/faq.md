@@ -4,7 +4,7 @@ hide:
 ---
 # FAQ
 
-## Problemas al crear el docker:
+## Problema al crear el docker:
 
 ###  Mac (Apple Silicon)
 
@@ -26,16 +26,34 @@ Construir la imagen de nuevo:
 
 ## Problemas de Conexión
 
-### Mac (Apple Silicon)
-
+### Mac
 
 Definir la IP del Mac en a red del OrbStank en docker/.env
 
 
     ROS_STATIC_PEERS=192.168.139.3 
 
+### Si Matlab no lee los topics (macOS):
+
+Comprobar si Matlab puede acceder a la red local:
+
+   ```matlab
+   u = udpport("datagram");
+   write(u, uint8('hola'), "uint8", "192.168.139.2", 17914);
+   ```
+
+Si da el error 'No route to host' quiere decir que Matlab no puede acceder a la red local. Posibles Causas:
 
 
+   - Posible Causa 1.- Comprobar que Matlab tiene los permisos activados en "Seguridad y Privacidad" si están desactivado, actívarlo y probar.
+
+   - Posible Causa 2.- Si está activado, probar a desactivarlo (con Matlab cerrado) y activar de nuevo los permisos --> probar Matlab
+
+   - Posible Cuasa 3.- Si aún asi tampoco conecta, abrir Matlab desde terminal
+
+    /Applications/MATLAB_R2025a.app/bin/matlab -desktop &
+
+  Y volver a probar.
 
 ## Alternativas si persiste el problema
 
@@ -70,4 +88,10 @@ Definir la IP del Mac en a red del OrbStank en docker/.env
 
 ## Comprobar los topics
 
+## Comportamientos erráticos del Simulador
 
+Si el simulador tiene algún comportamiento errático, lo más probable es que se esté ejecutando **otro simulador en la misma red local con el mismo ROS_DOMAIN_ID**
+
+Por ejemplo, si se ejecuta el sensores.m, empieza a moverse nuestro simulador, pero en un momento dado, nos da el mensaje "Colisión: movimiento bloqueado. Reinicie la simulación" y nuestro robot no está colisionando, quiere decir que hay otro simulador que si ha colisionado.
+
+Comprobar que se soluciona, probando un ROS_DOMAIN_ID con un numero alto (menor de 150) y que sea fuera del rango de los asignados para cada grupo en la sección "Obtener y construir el proyecto"
