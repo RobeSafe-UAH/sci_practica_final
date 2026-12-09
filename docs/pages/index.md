@@ -80,7 +80,7 @@ hide:
 
     4. Configurar la red en modo **NAT** a través de la aplicación "WSL settings"  -->  Funciones de Red / Modo de Red     
 
-    5. Reiniciar WSL para Aplicar los cambios.
+    5. Reiniciar WSL / Ubuntu para Aplicar los cambios.
 
     6. Instalar **Git y Make** en WSL / Ubuntu:
 
@@ -89,11 +89,7 @@ hide:
         sudo apt install -y git make
         ```
 
-    7. Instalar **Docker Engine y Docker Compose** en Ubuntu:
-
-        ```powershell
-        wsl -d Ubuntu
-        ```
+    7. Instalar **Docker Engine y Docker Compose** en WSL / Ubuntu:
 
         ```powershell
         # Add Docker's official GPG key:
@@ -120,20 +116,20 @@ hide:
         sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
         ```
 
-        Al terminar, salir de Ubuntu:
+        Al terminar, salir de WSL / Ubuntu:
 
         ```bash
         exit
         ```
 
-    8. Habilitar Docker y el acceso para el usuario desde WSL/Ubuntu:
+    8. Habilitar Docker y el acceso para el usuario desde WSL / Ubuntu:
 
         ```powershell
         sudo systemctl enable --now docker
         sudo usermod -aG docker "$USER"
         ```
 
-    9. Reiniciar Ubuntu y Comprobar Docker:
+    9. Reiniciar WSL / Ubuntu y Comprobar Docker:
 
         ```powershell
         docker compose version
