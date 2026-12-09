@@ -128,7 +128,7 @@ Si ambas pruebas funcionan, continuar con la práctica. En caso contrario, reali
 
 3. Detener el simulador con **Ctrl+C** y ejecutar **`make run`**. Compose monta `docker/fastdds.xml`.
 
-Si el problema persiste, consultar las [alternativas de conexión de la FAQ](faq.md#alternativas-si-persiste-el-problema).
+Si el problema persiste, consultar las [FAQ](faq.md).
 
 ## Gestionar los contenedores
 
