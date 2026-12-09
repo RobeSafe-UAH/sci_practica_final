@@ -88,4 +88,10 @@ Si da el error 'No route to host' quiere decir que Matlab no puede acceder a la 
 
 ## Comprobar los topics
 
+## Comportamientos erráticos del Simulador
 
+Si el simulador tiene algún comportamiento errático, lo más probable es que se esté ejecutando **otro simulador en la misma red local con el mismo ROS_DOMAIN_ID**
+
+Por ejemplo, si se ejecuta el sensores.m, empieza a moverse nuestro simulador, pero en un momento dado, nos da el mensaje "Colisión: movimiento bloqueado. Reinicie la simulación" y nuestro robot no está colisionando, quiere decir que hay otro simulador que si ha colisionado.
+
+Comprobar que se soluciona, probando un ROS_DOMAIN_ID con un numero alto (menor de 150) y que sea fuera del rango de los asignados para cada grupo en la sección "Obtener y construir el proyecto"
