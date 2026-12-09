@@ -116,7 +116,9 @@ Si ambas pruebas funcionan, continuar con la práctica. En caso contrario, reali
     | `matlab/config/DEFAULT_FASTRTPS_PROFILES.xml` | IP del simulador alcanzable desde MATLAB. |
     | `docker/fastdds.xml` | IP del equipo MATLAB alcanzable desde el simulador. |
 
-    Sustituir `IP_DEL_SIMULADOR` o `IP_DEL_EQUIPO_MATLAB` y retirar los delimitadores `<!--` y `-->` que rodean el bloque `<builtin>` correspondiente. Utilizar las direcciones de la interfaz accesible desde el otro extremo, **no `127.0.0.1`**. Revisarlas si se cambia de red.
+    Sustituir `IP_DEL_SIMULADOR` o `IP_DEL_EQUIPO_MATLAB` y retirar los delimitadores  
+    
+     que rodean el bloque `<builtin>` correspondiente. Utilizar las direcciones de la interfaz accesible desde el otro extremo, **no `127.0.0.1`**. Revisarlas si se cambia de red.
 
 2. Reiniciar MATLAB. Con `matlab/` como carpeta actual, activar el perfil **antes de crear nodos o ejecutar Simulink**:
 
