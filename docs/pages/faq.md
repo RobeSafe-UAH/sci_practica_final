@@ -55,7 +55,7 @@ Si da el error 'No route to host' quiere decir que Matlab no puede acceder a la 
 
   Y volver a probar.
 
-<!-- ## Alternativas si persiste el problema
+## Alternativas si persiste el problema
 
 1. **Peers estáticos.** Como alternativa, dejar comentados los bloques `<builtin>` de los XML e introducir en `docker/.env` la IP alcanzable del equipo MATLAB:
 
@@ -84,7 +84,7 @@ Si da el error 'No route to host' quiere decir que Matlab no puede acceder a la 
 
     `mirrored` requiere Windows 11 22H2 o posterior. `hostAddressLoopback` es experimental y permite usar las direcciones IPv4 del host desde WSL en ese modo. El archivo afecta a todas las distribuciones WSL2. Consultar la [configuración de Microsoft](https://learn.microsoft.com/en-us/windows/wsl/wsl-config#experimental-settings).
 
-    Después de cambiar `.wslconfig`, guardar el trabajo, cerrar Docker y ejecutar **`wsl --shutdown`** en PowerShell. Este comando detiene todas las distribuciones WSL. Volver a abrir WSL y Docker, lanzar **`make run`** y repetir las pruebas. -->
+    Después de cambiar `.wslconfig`, guardar el trabajo, cerrar Docker y ejecutar **`wsl --shutdown`** en PowerShell. Este comando detiene todas las distribuciones WSL. Volver a abrir WSL y Docker, lanzar **`make run`** y repetir las pruebas.
 
 ## Comprobar los topics
 
