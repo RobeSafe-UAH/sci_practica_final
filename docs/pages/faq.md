@@ -26,6 +26,16 @@ Construir la imagen de nuevo:
 
 ## Problemas de Conexión
 
+### Windows 11
+
+Comprobar que el adaptador de red virtual (vEthernet) está activado:
+
+1. Abrir la Configuración (Win + I) /  Red e Internet.
+2. Baja hasta el final y haz clic en Configuración de red avanzada.
+3. En la lista de adaptadores de red, busca vEthernet (WSL).
+4. A la derecha verás un botón que dice Habilitar o Deshabilitar según su estado actual; solo tienes que pulsarlo.
+
+
 ### Mac
 
 Definir la IP del Mac en a red del OrbStank en docker/.env
