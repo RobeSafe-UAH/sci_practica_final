@@ -92,7 +92,7 @@ Si ambas pruebas funcionan, continuar con la práctica. En caso contrario, reali
 
 1. En el laboratorio, conectarse a **Amigobot**; fuera del laboratorio, utilizar una **red local doméstica**. Evitar eduroam para esta práctica.
 
-2. Obtener la **IP del equipo MATLAB**:
+<!-- 2. Obtener la **IP del equipo MATLAB**:
 
     | Sistema | Cómo obtenerla |
     |---|---|
@@ -128,7 +128,7 @@ Si ambas pruebas funcionan, continuar con la práctica. En caso contrario, reali
 
     Estas líneas pueden guardarse en un script y ejecutarse al iniciar cada sesión que necesite el perfil. El archivo permanece en `config/` para que no se cargue automáticamente. Consultar [carga de perfiles XML](https://fast-dds.docs.eprosima.com/en/v2.14.6/fastdds/xml_configuration/xml_configuration.html).
 
-3. Detener el simulador con **Ctrl+C** y ejecutar **`make run`**. Compose monta `docker/fastdds.xml`.
+3. Detener el simulador con **Ctrl+C** y ejecutar **`make run`**. Compose monta `docker/fastdds.xml`. -->
 
 Si el problema persiste, consultar las [FAQ](faq.md).
 
