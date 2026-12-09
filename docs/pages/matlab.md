@@ -27,6 +27,7 @@ MATLAB y Simulink se ejecutan en el equipo del alumno y se comunican por ROS2 co
     Para utilizar la alternativa de R2023b, cambiar la variable `modelo` de `controller.m` a `'ackerman_ROS2_controller2023.slx'`.
 
 3. Utilizar el dominio elegido en [Instalación](index.md#obtener-y-construir-el-proyecto). Para modificarlo en el simulador, seguir [Cambiar el dominio ROS2](ejecucion.md#cambiar-el-dominio-ros2).
+
 4. Editar **`dominioROS2` en `controller.m`** con el mismo número. Por ejemplo:
 
     ```matlab
@@ -34,6 +35,9 @@ MATLAB y Simulink se ejecutan en el equipo del alumno y se comunican por ROS2 co
     ```
 
     `sensores.m` lee el dominio directamente de `docker/.env`.
+
+
+    Cuando salta la ventana emergente para permitir en redes publicas y privadas  --> Permitir a **"libmwros2server.exe"** Seleccionando tanto **"Redes públicas"** como **"Redes privadas"**
 
 5. Abrir el modelo de Simulink.
 
