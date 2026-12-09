@@ -75,10 +75,12 @@ hide:
 ## Comprobar la comunicación con ROS2
 
 1. Mantener **`make run` activo** y [preparar MATLAB y Simulink](matlab.md#1-preparar-matlab-y-ros2) con el dominio elegido en la instalación.
-2. Con `matlab/` como carpeta actual, probar el envío de órdenes. Sustituir `22` por el dominio elegido y detener cualquier otro controlador:
+2. Con `matlab/` como carpeta actual, probar el envío de órdenes. Sustituir `XX` por el dominio elegido y detener cualquier otro controlador:
 
     ```matlab
-    setenv('ROS_DOMAIN_ID', '22');
+    setenv('ROS_DOMAIN_ID', 'XX');
+    setenv('ROS_AUTOMATIC_DISCOVERY_RANGE', 'SUBNET');
+    setenv('ROS_LOCALHOST_ONLY', '');
     ros2_pub_cmd_vel
     ```
 
