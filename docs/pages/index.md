@@ -59,7 +59,7 @@ hide:
         wsl --install -d Ubuntu
         wsl --update
         ```
-    Si no deja instalarlo, comprobar que esta la virtualización activada, tanto en windows 11, como en la BIOS.
+    Si no deja instalarlo, comprobar que está la virtualización activada, tanto en Windows 11, como en la BIOS del PC.
 
     2. **Reiniciar** el equipo.
     

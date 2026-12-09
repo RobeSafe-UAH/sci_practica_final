@@ -18,10 +18,10 @@ hide:
     ```bash
     make run
     ```
-
-4. Con el contenedor en ejecución, abrir [**el simulador MVSim en el navegador**](http://localhost:6080/vnc.html?autoconnect=true&resize=scale)
+4. Con el contenedor en ejecución, abrir <a href="http://localhost:6080/vnc.html?autoconnect=true&resize=scale" target="_blank" rel="noopener noreferrer"><strong>el simulador MVSim en el navegador (http://localhost:6080/vnc.html?autoconnect=true&resize=scale)</strong></a>
      - Pulsar **Connect** si aparece la bienvenida.
      - La ventana de MVSim se muestra dentro del navegador.
+
      
 5. **Mantener la terminal abierta** durante la práctica.
 6. Para **cerrar** el simulador pulsar **Ctrl+C** en la terminal donde se ejecutó `make run`: se detiene y elimina el contenedor.
