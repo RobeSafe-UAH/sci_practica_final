@@ -49,7 +49,7 @@ COPY --from=builder /opt/sci_ws/install/ /opt/sci_ws/install/
 COPY --from=builder --chown=sci:sci /opt/sci/world/ /opt/sci/world/
 COPY LICENSE /opt/sci/
 COPY docker/config/ /opt/sci/config/
-COPY docker/start.sh docker/healthcheck.py docker/fastdds.xml /opt/sci/docker/
+COPY docker/start.sh docker/healthcheck.py /opt/sci/docker/
 RUN sed -i 's/\r$//' /opt/sci/docker/start.sh \
     && chmod 0755 /opt/sci/docker/start.sh \
     && printf '%s\n' \
@@ -58,8 +58,6 @@ RUN sed -i 's/\r$//' /opt/sci/docker/start.sh \
 
 ENV ROS_DOMAIN_ID=42 \
     RMW_IMPLEMENTATION=rmw_fastrtps_cpp \
-    FASTRTPS_DEFAULT_PROFILES_FILE=/opt/sci/docker/fastdds.xml \
-    FASTDDS_DEFAULT_PROFILES_FILE=/opt/sci/docker/fastdds.xml \
     ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET \
     SCI_CONFIG_FILE=/opt/sci/config/scenario.yaml \
     SCI_WORLD_CACHE=/opt/sci/world \

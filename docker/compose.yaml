@@ -22,12 +22,7 @@ services:
       SCI_SCREEN_HEIGHT: ${SCI_SCREEN_HEIGHT:-800}
     volumes:
       - ./config:/opt/sci/config:ro
-      - type: bind
-        source: ./fastdds.xml
-        target: /opt/sci/docker/fastdds.xml
-        read_only: true
-        bind:
-          create_host_path: false
+
       - world_cache:/opt/sci/world
     tmpfs:
       - /tmp:rw,nosuid,nodev,mode=1777
