@@ -193,7 +193,7 @@ hide:
     ROS_DOMAIN_ID=22
     ```
 
-    `make run` lee este archivo. Usar el mismo valor de ROS_DOMAIN_ID en MATLAB y en la
+    El contenedor lee este archivo. Usar el mismo valor de ROS_DOMAIN_ID en MATLAB y en la
     configuración ROS 2 del modelo Simulink.
    
     Los cambios posteriores se explican en [Cambiar el dominio ROS2](ejecucion.md#cambiar-el-dominio-ros2).
