@@ -23,12 +23,13 @@ MATLAB y Simulink se ejecutan en el equipo del alumno y se comunican por ROS2 co
     | `sensores.m` | Recorrido autónomo y visualización de sensores y consignas. |
     | `controller.m` | Lanzamiento del controlador de Simulink y evaluación. |
     | `evaluate_controller.m` | Evaluación del registro de una prueba. |
+    | `ros2_pub_cmd_vel.m` | Publica un comando de velocidad que muebe el vehículo. |
 
     Para utilizar la alternativa de R2023b, cambiar la variable `modelo` de `controller.m` a `'ackerman_ROS2_controller2023.slx'`.
 
-3. Utilizar el dominio elegido en [Instalación](index.md#obtener-y-construir-el-proyecto). Para modificarlo en el simulador, seguir [Cambiar el dominio ROS2](ejecucion.md#cambiar-el-dominio-ros2).
+4. Utilizar el dominio elegido en [Instalación](index.md#obtener-y-construir-el-proyecto). Para modificarlo en el simulador, seguir [Cambiar el dominio ROS2](ejecucion.md#cambiar-el-dominio-ros2).
 
-4. Editar **`dominioROS2` en `controller.m`** con el mismo número. Por ejemplo:
+5. Editar **`dominioROS2` en `controller.m`** con el mismo número. Por ejemplo:
 
     ```matlab
     dominioROS2 = 22; % Ejemplo: A2, puesto 02.
@@ -39,11 +40,11 @@ MATLAB y Simulink se ejecutan en el equipo del alumno y se comunican por ROS2 co
 
     Cuando salta la ventana emergente para permitir en redes publicas y privadas  --> Permitir a **"libmwros2server.exe"** Seleccionando tanto **"Redes públicas"** como **"Redes privadas"**
 
-5. Abrir el modelo de Simulink.
+6. Abrir el modelo de Simulink.
 
     Desde MATLAB, acceder a la carpeta matlab/ y abrir el archivo ackerman_ROS2_controller.slx.
 
-6. Configurar el dominio ROS 2 en Simulink.
+7. Configurar el dominio ROS 2 en Simulink.
 
     Dentro del modelo, hacer doble clic sobre uno de los bloques ROS 2 Subscribe. En la ventana de configuración del bloque, seleccionar **Configure ROS 2 Domain ID and ROS Middleware (RMW)**.
 
