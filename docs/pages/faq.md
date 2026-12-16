@@ -28,6 +28,20 @@ Construir la imagen de nuevo:
 
 ### Windows 11
 
+Si se tiene instalado **Docker Desktop**, hay que cerrarlo para evitar conflictos con Docker Engine en Ubuntu (WSL2).
+
+1. En Docker Desktop, ir a Settings / General y desmarcar **Start Docker Desktop when you sign in to your computer**.
+2. Hacer clic con el botón derecho en el icono de Docker de la barra de tareas y seleccionar **Quit Docker Desktop**.
+3. Volver a lanzar el simulador con `make run` desde la carpeta del proyecto.
+
+Si sigue sin funcionar, reiniciar Docker desde la terminal de Ubuntu (WSL2). Tener en cuenta que se pueden detener otros contenedores en ejecución.
+
+    sudo systemctl stop docker.service docker.socket
+    sudo systemctl start docker.service docker.socket
+    docker ps
+
+Si `docker ps` muestra la tabla de contenedores, aunque esté vacía, volver a ejecutar `make run` desde la carpeta del proyecto.
+
 Comprobar que el adaptador de red virtual (vEthernet) está activado:
 
 1. Abrir la Configuración (Win + I) /  Red e Internet.
