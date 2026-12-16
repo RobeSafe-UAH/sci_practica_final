@@ -28,6 +28,11 @@ Construir la imagen de nuevo:
 
 ### Windows 11
 
+#### Comprobar que la configuración de red "Modo de red" de WSL Settigns esta en "NAT"
+
+Al cambiarse de red, en algunos casos se cambia el "Modo de Red" a mirrored automáticamente --> Se debe cambiar a "NAT"
+
+
 #### Si se tiene instalado **Docker Desktop**, hay que cerrarlo para evitar conflictos con Docker Engine en Ubuntu (WSL2).
 
 1. En Docker Desktop, ir a Settings / General y **desmarcar** **"Start Docker Desktop when you sign in to your computer"**.
