@@ -86,6 +86,33 @@ Si `docker ps` muestra la tabla de contenedores, aunque esté vacía, volver a e
 
 <br>
 
+
+#### Error "Transport stopped" en Matlab:
+
+Se deben borrar manualmente los archivos de memoria compartida
+
+Información obtenida de la ayuda de Matlab (https://es.mathworks.com/help/ros/ug/troubleshoot-ros-2-discovery-issues-in-virtual-environments.html?utm_source=chatgpt.com)
+
+##### Clean Up Shared Memory Files Manually
+
+
+1. In the MATLAB command window, run the following command to clear resources:
+
+        clear all;
+
+2. Navigate to the following path:
+
+        C:\ProgramData\eprosima\fastrtps_interprocess
+
+3. Delete all contents inside this folder.
+
+4. In the MATLAB command window, run the following command to clear resources and avoid conflicts:
+
+        clear all;
+
+
+
+
 ### Mac
 
 Definir la IP del Mac en a red del OrbStank en docker/.env
