@@ -1,3 +1,8 @@
+% Configuracion ROS_DOMAIN_ID y RED
+setenv('ROS_DOMAIN_ID', 'XX');  %Sustituir XX por el dominio elegido
+setenv('ROS_AUTOMATIC_DISCOVERY_RANGE', 'SUBNET');
+setenv('ROS_LOCALHOST_ONLY', '');
+
 % 1. Crear el nodo de ROS 2
 nodo = ros2node('/matlab_teleop');
 

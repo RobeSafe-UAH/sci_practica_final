@@ -76,16 +76,12 @@ hide:
 ## Comprobar la comunicación con ROS2
 
 1. Mantener **`make run` activo** y [preparar MATLAB y Simulink](matlab.md#1-preparar-matlab-y-ros2) con el dominio elegido en la instalación.
-2. Con `matlab/` como carpeta actual, probar el envío de órdenes. Sustituir `XX` por el dominio elegido y detener cualquier otro controlador:
+2. Ejecutando el script de Matlab `ros2_pub_cmd_vel.m` que esta en la carpeta `matlab/`, se puede probar el envío de órdenes. 
+    - Sustituir `XX` por el dominio elegido en la `línea setenv('ROS_DOMAIN_ID', 'XX');`
+    - Detener cualquier otro controlador
+    - Lanzar el script `ros2_pub_cmd_vel.m` en Matlab.
 
-    ```matlab
-    setenv('ROS_DOMAIN_ID', 'XX');
-    setenv('ROS_AUTOMATIC_DISCOVERY_RANGE', 'SUBNET');
-    setenv('ROS_LOCALHOST_ONLY', '');
-    ros2_pub_cmd_vel
-    ```
-
-3. Comprobar después la recepción con la [exploración de sensores](matlab.md#3-explorar-sensores-y-velocidades), sin otros publicadores de órdenes activos.
+3. Comprobar después la recepción con la [exploración de sensores](matlab.md#3-explorar-sensores-y-velocidades), sin otros publicadores de órdenes (controladores) activos.
 
 Si ambas pruebas funcionan, continuar con la práctica. En caso contrario, realizar las siguientes comprobaciones.
 
