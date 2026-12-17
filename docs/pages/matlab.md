@@ -23,7 +23,7 @@ MATLAB y Simulink se ejecutan en el equipo del alumno y se comunican por ROS2 co
     | `sensores.m` | Recorrido autónomo y visualización de sensores y consignas. |
     | `controller.m` | Lanzamiento del controlador de Simulink y evaluación. |
     | `evaluate_controller.m` | Evaluación del registro de una prueba. |
-    | `ros2_pub_cmd_vel.m` | Publica un comando de velocidad que muebe el vehículo. |
+    | `ros2_pub_cmd_vel.m` | Publica un comando de velocidad que mueve el vehículo. |
 
     Para utilizar la alternativa de R2023b, cambiar la variable `modelo` de `controller.m` a `'ackerman_ROS2_controller2023.slx'`.
 
