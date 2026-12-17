@@ -87,7 +87,7 @@ Si ambas pruebas funcionan, continuar con la práctica. En caso contrario, reali
 
 ## Comprobar la red
 
-1. En el laboratorio, conectarse a **Amigobot**; fuera del laboratorio, utilizar una **red local doméstica**. Evitar eduroam para esta práctica.
+1. En el laboratorio, conectarse a **AmigobotWIFI**; fuera del laboratorio, utilizar una **red local doméstica**. Evitar eduroam para esta práctica.
 
 <!-- 2. Obtener la **IP del equipo MATLAB**:
 
