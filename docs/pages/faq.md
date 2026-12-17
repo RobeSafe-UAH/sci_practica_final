@@ -28,6 +28,20 @@ Construir la imagen de nuevo:
 
 ### Windows 11
 
+#### Comprobar la configuración de ROS Toolbox 
+
+Comprobar que en ROS Toolbox Setting está seleccionado el Middleware 'rmw_fastrtps_cpp'. 
+
+Esta configuración se encuentra en Matlab: HOME / Setting / ROS Toolbox Setting, como en la imagen:
+
+<div class="sonar-figure" markdown="1">
+
+![Configuración de ROS_Toolbox en Matlab.](assets/ROS_Toolbox_Settings.png)
+
+</div>
+
+
+
 #### Comprobar que la configuración de red "Modo de red" de WSL Settigns esta en "NAT"
 
 Al cambiarse de red, en algunos casos se cambia el "Modo de Red" a mirrored automáticamente --> Se debe cambiar a "NAT"
