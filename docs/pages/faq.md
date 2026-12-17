@@ -41,11 +41,13 @@ Esta configuración se encuentra en Matlab: HOME / Setting / ROS Toolbox Setting
 </div>
 
 
+<br>
 
 #### Comprobar que la configuración de red "Modo de red" de WSL Settigns esta en "NAT"
 
 Al cambiarse de red, en algunos casos se cambia el "Modo de Red" a mirrored automáticamente --> Se debe cambiar a "NAT"
 
+<br>
 
 #### Si se tiene instalado **Docker Desktop**, hay que cerrarlo para evitar conflictos con Docker Engine en Ubuntu (WSL2).
 
@@ -53,6 +55,8 @@ Al cambiarse de red, en algunos casos se cambia el "Modo de Red" a mirrored auto
 2. En Docker Desktop, ir a Settings / Resources / WSL Integration y **desmarcar** **"Enable integration with my default WSL distro"**
 3. Hacer clic con el botón derecho en el icono de Docker de la barra de tareas y seleccionar **Quit Docker Desktop**.
 4. Volver a lanzar el simulador con `make run` desde la carpeta del proyecto.
+
+<br>
 
 #### Si tras desactivar las opciones de Docker Desktop anteriores sigue sin funcionar, o si da el siguiente error:
 
@@ -71,6 +75,8 @@ Reiniciar Docker desde la terminal de Ubuntu (WSL2). Tener en cuenta que se pued
 
 Si `docker ps` muestra la tabla de contenedores, aunque esté vacía, volver a ejecutar `make run` desde la carpeta del proyecto.
 
+<br>
+
 #### Comprobar que el adaptador de red virtual (vEthernet) está activado:
 
 1. Abrir la Configuración (Win + I) /  Red e Internet.
@@ -78,6 +84,7 @@ Si `docker ps` muestra la tabla de contenedores, aunque esté vacía, volver a e
 3. En la lista de adaptadores de red, busca vEthernet (WSL).
 4. A la derecha verás un botón que dice Habilitar o Deshabilitar según su estado actual; solo tienes que pulsarlo.
 
+<br>
 
 ### Mac
 
@@ -85,6 +92,8 @@ Definir la IP del Mac en a red del OrbStank en docker/.env
 
 
     ROS_STATIC_PEERS=192.168.139.3 
+
+<br>
 
 ### Mac - Si Matlab no lee los topics (macOS):
 
@@ -107,6 +116,8 @@ Si da el error 'No route to host' quiere decir que Matlab no puede acceder a la 
     /Applications/MATLAB_R2025a.app/bin/matlab -desktop &
 
   Y volver a probar.
+
+<br>
 
 ## En arquitectura distribuida (Multimátiquina) Alternativas si persiste el problema 
 
