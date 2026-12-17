@@ -34,10 +34,8 @@ Comprobar que en ROS Toolbox Setting está seleccionado el Middleware 'rmw_fastr
 
 Esta configuración se encuentra en Matlab: HOME / Setting / ROS Toolbox Setting, como en la imagen:
 
-<div class="sonar-figure" markdown="1">
-
-![Configuración de ROS_Toolbox en Matlab.](assets/ROS_Toolbox_Settings.png)
-
+<div class="sonar-figure">
+  <img src="assets/ROS_Toolbox_Settings.png" alt="Configuración de ROS_Toolbox en Matlab." style="width: 70%; height: auto;">
 </div>
 
 
