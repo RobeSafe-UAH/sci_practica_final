@@ -1,3 +1,7 @@
+% Clear all workspace variables and close figures
+clear all
+close all
+
 % Configuracion ROS_DOMAIN_ID y RED
 setenv('ROS_DOMAIN_ID', 'XX');  %Sustituir XX por el dominio elegido
 setenv('ROS_AUTOMATIC_DISCOVERY_RANGE', 'SUBNET');
