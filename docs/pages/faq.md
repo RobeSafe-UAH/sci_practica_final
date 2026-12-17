@@ -40,7 +40,16 @@ Al cambiarse de red, en algunos casos se cambia el "Modo de Red" a mirrored auto
 3. Hacer clic con el botón derecho en el icono de Docker de la barra de tareas y seleccionar **Quit Docker Desktop**.
 4. Volver a lanzar el simulador con `make run` desde la carpeta del proyecto.
 
-Si sigue sin funcionar, reiniciar Docker desde la terminal de Ubuntu (WSL2). Tener en cuenta que se pueden detener otros contenedores en ejecución.
+#### Si tras desactivar las opciones de Docker Desktop anteriores sigue sin funcionar, o si da el siguiente error:
+
+        /sci_practica_final$ make run
+        [+] up 1/1
+        ✘ Container sci-practica-final Error response from daemon: No such image: sci-practica-final:jazzy                 0.1s
+        Error response from daemon: No such image: sci-practica-final:jazzy
+        WARN[0000] Warning: No resource found to remove for project "sci-practica-final".
+        make: *** [Makefile:30: run] Error 1
+
+Reiniciar Docker desde la terminal de Ubuntu (WSL2). Tener en cuenta que se pueden detener otros contenedores en ejecución.
 
     sudo systemctl stop docker.service docker.socket
     sudo systemctl start docker.service docker.socket
